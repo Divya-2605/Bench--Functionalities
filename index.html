@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Talent on Bench Board</title>
+
+<!-- Third-party libraries (loaded from CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- App styles -->
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="brand-mark">
+    <span class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </span>
+    <div><h1>Talent on Bench</h1><p>Upload your sheet to see everyone at a glance</p></div>
+  </div>
+
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" type="text" placeholder="Search by name, skill, location, designation…" autocomplete="off" disabled/>
+  </div>
+
+  <span class="count" id="count"></span>
+
+  <label class="btn primary" for="file">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+    Upload sheet
+  </label>
+  <input id="file" type="file" accept=".xlsx,.xls,.csv"/>
+
+  <button class="btn" id="exportBtn" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+    Export to Excel
+  </button>
+
+  <button class="btn" id="imageBtn" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+    Download image
+  </button>
+</div>
+
+<div class="stage">
+  <div class="board" id="board">
+    <div class="empty" id="empty">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h2>No bench data yet</h2>
+      <p>Upload an Excel or CSV file and every associate will appear here as a card, all on one screen.</p>
+      <p class="hint">Expected columns: <b>Name</b>, <b>Role with Experience</b>, <b>Contact details</b>, <b>Key Skills &amp; Expertise</b>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- App logic -->
+<script src="app.js" defer></script>
+</body>
+</html>
