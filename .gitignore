@@ -6,3 +6,6 @@ Thumbs.db
 
 # Claude Code local preview config
 .claude/
+
+# npm
+node_modules/

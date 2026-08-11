@@ -1,0 +1,13 @@
+{
+  "name": "talent-on-bench-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build pipeline for TalentOnBench.html - inlines xlsx and html2canvas into a single offline HTML file",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "xlsx": "0.18.5",
+    "html2canvas": "1.4.1"
+  }
+}
