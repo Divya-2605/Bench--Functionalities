@@ -5,7 +5,7 @@
   var PANEL_FIELDS=[{label:"Name",keys:["name"]},{label:"Role with Experience",keys:["roleexp","role","experience"]},{label:"Contact details",keys:["contact","email","location","phone"]},{label:"Key Skills & Expertise",keys:["skills"]},{label:"Recent Project",keys:["client","duration","project"],optional:true}];
 
   var ASSOCIATES=[],COLMAP={},HEADERS=[];
-  var els={board:document.getElementById("board"),search:document.getElementById("search"),count:document.getElementById("count"),file:document.getElementById("file"),exportBtn:document.getElementById("exportBtn"),imageBtn:document.getElementById("imageBtn")};
+  var els={board:document.getElementById("board"),search:document.getElementById("search"),count:document.getElementById("count"),file:document.getElementById("file"),exportBtn:document.getElementById("exportBtn"),imageBtn:document.getElementById("imageBtn"),pdfBtn:document.getElementById("pdfBtn")};
 
   function normKey(s){return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,"");}
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
@@ -131,6 +131,40 @@
     });
   }
 
+  function captureBoardAsPDF(){
+    if(typeof html2canvas==="undefined"){alert("Image library not loaded. Please check your internet connection and reload.");return;}
+    if(typeof window.jspdf==="undefined"){alert("PDF library not loaded. Please check your internet connection and reload.");return;}
+    var cards=els.board.querySelectorAll(".card");
+    if(!cards.length)return;
+    var detect=els.board.querySelector(".detect");
+    var prevDisplay=detect?detect.style.display:null;
+    if(detect)detect.style.display="none";
+    els.pdfBtn.disabled=true;
+    html2canvas(els.board,{scale:2,backgroundColor:"#ECEEF1",useCORS:true,ignoreElements:ignoreDl}).then(function(canvas){
+      var jsPDF=window.jspdf.jsPDF;
+      var pdf=new jsPDF({orientation:"p",unit:"pt",format:"a4"});
+      var pageW=pdf.internal.pageSize.getWidth();
+      var pageH=pdf.internal.pageSize.getHeight();
+      var imgData=canvas.toDataURL("image/png");
+      var renderW=pageW;
+      var renderH=canvas.height*renderW/canvas.width;
+      var heightLeft=renderH;
+      var position=0;
+      pdf.addImage(imgData,"PNG",0,position,renderW,renderH);
+      heightLeft-=pageH;
+      while(heightLeft>0){
+        position=heightLeft-renderH;
+        pdf.addPage();
+        pdf.addImage(imgData,"PNG",0,position,renderW,renderH);
+        heightLeft-=pageH;
+      }
+      pdf.save("Talent_on_Bench.pdf");
+    }).catch(function(){alert("Sorry, the PDF couldn’t be generated.");}).then(function(){
+      if(detect)detect.style.display=prevDisplay;
+      els.pdfBtn.disabled=false;
+    });
+  }
+
   function captureCard(card){
     if(typeof html2canvas==="undefined"){alert("Image library not loaded. Please check your internet connection and reload.");return;}
     if(!card)return;
@@ -155,6 +189,7 @@
     els.search.disabled=true;
     els.exportBtn.disabled=true;
     els.imageBtn.disabled=true;
+    els.pdfBtn.disabled=true;
     els.count.textContent="";
     els.board.innerHTML='<div class="empty error"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p></div>';
   }
@@ -174,6 +209,7 @@
     els.search.disabled=false;
     els.exportBtn.disabled=false;
     els.imageBtn.disabled=false;
+    els.pdfBtn.disabled=false;
     els.search.value="";
     render();
   }
@@ -191,6 +227,7 @@
   els.search.addEventListener("input",render);
   els.exportBtn.addEventListener("click",exportExcel);
   els.imageBtn.addEventListener("click",captureBoard);
+  els.pdfBtn.addEventListener("click",captureBoardAsPDF);
   els.board.addEventListener("click",function(e){
     var btn=e.target.closest&&e.target.closest(".card-dl");
     if(!btn)return;
