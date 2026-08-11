@@ -14,7 +14,7 @@ CDN / GitHub needed to view it), so the firewall is not a problem.
 
 WHAT'S IN THIS FOLDER
 ---------------------
-  ProfileSummaryGenerator.html  <- the tool you open (double-click)
+  TalentOnBench.html            <- the tool you open (double-click)
   README-for-Admin.txt          <- this guide
 
 
@@ -36,17 +36,17 @@ WHAT'S IN THIS FOLDER
 1. (Tidy first) In your Downloads folder, delete any old  index.html
    so there is no  index(1).html  mix-up.
 
-2. Double-click  ProfileSummaryGenerator.html   (opens in your browser).
-       - The heading should say "Profile Summary Generator".
+2. Double-click  TalentOnBench.html   (opens in your browser).
+       - The heading should say "Talents on Bench Generator".
 
 3. Click  "1 - Upload Excel"  and choose your latest sheet.
        - A preview of the profile cards appears.
 
 4. Click  "2 - Build shareable page".
        - A file named  index.html  downloads (into Downloads).
-       - CHECK: double-click it. It must say "Profile Summary" at the
-         top and show the cards. (If it says "Talent on Bench" or
-         "Upload your sheet", that's the wrong file - rebuild.)
+       - CHECK: double-click it. It must say "Talents on Bench" at the
+         top and show the cards. (If it says "Upload your sheet",
+         that's the wrong file - rebuild.)
 
 5. Go to OneDrive -> Upload the new  index.html  ->  choose REPLACE.
 
@@ -58,7 +58,9 @@ WHAT'S IN THIS FOLDER
 =====================================================================
 - They click the link you sent.
 - The page opens (it may download first, then open - that is normal).
-- They see all profiles as cards, can search, and can download images.
+- They see all profiles as cards, can search, and can download images
+  or a PDF (the "Download PDF" button opens the browser's print
+  dialog - they choose "Save as PDF" as the printer).
 - They install nothing and never touch Excel - just the link.
 
 
@@ -66,7 +68,7 @@ WHAT'S IN THIS FOLDER
   THINGS TO REMEMBER
 =====================================================================
 - SHARE the finished  index.html  only.
-  KEEP  ProfileSummaryGenerator.html  for yourself - it is your tool,
+  KEEP  TalentOnBench.html  for yourself - it is your tool,
   not for colleagues.
 - When updating, always choose REPLACE in OneDrive so the link stays
   the same.
