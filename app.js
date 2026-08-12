@@ -1,7 +1,7 @@
 (function(){
   "use strict";
 
-  var ALIASES={name:["name","associatename","employeename","fullname","resourcename","empname"],roleexp:["rolewithexperience","roleexperience","rolewithexp","roleexp","designationwithexperience","roledesignationexperience"],role:["designation","role","title","jobtitle","position","grade","band"],experience:["experience","yearsofexperience","totalexperience","exp","years","expyears","yoe"],contact:["contactdetails","contactdetail","contact","contactinfo","contactinformation"],email:["email","emailid","mail","emailaddress","officialemail"],location:["location","baselocation","city","currentlocation","worklocation"],phone:["phone","mobile","phonenumber","mobilenumber","contactnumber","cell"],skills:["keyskillsexpertise","keyskillsandexpertise","keyskills","skillsexpertise","skillsandexpertise","skills","skillset","primaryskills","expertise","technicalskills","techstack"],client:["client","recentprojectclient","projectclient","customer","account","lastclient"],duration:["duration","projectduration","recentprojectduration","period","projectperiod"],project:["project","projectname","recentproject","engagement"]};
+  var ALIASES={name:["name","associatename","employeename","fullname","resourcename","empname"],roleexp:["rolewithexperience","roleexperience","rolewithexp","roleexp","designationwithexperience","roledesignationexperience"],role:["designation","role","title","jobtitle","position","grade","band"],experience:["experience","yearsofexperience","totalexperience","exp","years","expyears","yoe"],contact:["contactdetails","contactdetail","contact","contactinfo","contactinformation"],email:["email","emailid","mail","emailaddress","officialemail"],location:["location","baselocation","city","currentlocation","worklocation"],phone:["phone","mobile","phonenumber","mobilenumber","contactnumber","cell"],skills:["keyskillsexpertise","keyskillsandexpertise","keyskills","skillsexpertise","skillsandexpertise","skills","skillset","primaryskills","expertise","technicalskills","techstack"],client:["client","recentprojectclient","projectclient","customer","account","lastclient"],duration:["duration","projectduration","recentprojectduration","period","projectperiod"],project:["project","projectname","recentproject","engagement","releasedfrom"]};
   var PANEL_FIELDS=[{label:"Name",keys:["name"]},{label:"Role with Experience",keys:["roleexp","role","experience"]},{label:"Contact details",keys:["contact","email","location","phone"]},{label:"Key Skills & Expertise",keys:["skills"]},{label:"Recent Project",keys:["client","duration","project"],optional:true}];
 
   var ASSOCIATES=[],COLMAP={},HEADERS=[];
@@ -55,7 +55,7 @@
     var client=get(row,"client"),dur=get(row,"duration"),proj=get(row,"project");
     var projHTML="";
     if(client)projHTML+='<div class="line"><span class="k">Client:</span> '+esc(client)+'</div>';
-    if(proj)projHTML+='<div class="line"><span class="k">Project:</span> '+esc(proj)+'</div>';
+    if(proj)projHTML+='<div class="line"><span class="k">Last Project:</span> '+esc(proj)+'</div>';
     if(dur)projHTML+='<div class="line"><span class="k">Duration:</span> '+esc(dur)+'</div>';
     var body="";
     if(contactHTML)body+='<div class="sec"><div class="sec-head">'+ICON_CONTACT+'<h3>Contact Details</h3></div>'+contactHTML+'</div>';
